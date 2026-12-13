@@ -67,4 +67,15 @@ structure Rate where
   excluded : Bool
 deriving Repr, DecidableEq, BEq
 
+theorem Frac.le_refl (a : Frac) : Frac.le a a = true := by
+  unfold Frac.le
+  exact decide_eq_true (Nat.le_refl (a.num * a.den))
+
+/-- An extra unit in the numerator is a different amount. -/
+theorem Frac.eq_false_of_num_ne (a b : Frac) (h : a.num ≠ b.num) :
+    Frac.eq a b = false := by
+  unfold Frac.eq
+  rw [decide_eq_false h]
+  rfl
+
 end KupapFines
